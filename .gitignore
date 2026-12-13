@@ -1,0 +1,10 @@
+.venv/
+datos/*
+!datos/bronze/
+__pycache__/
+*.zip
+.DS_Store
+.ipynb_checkpoints/
+infra/cdk.out/
+infra/salidas.json
+guion_video.md

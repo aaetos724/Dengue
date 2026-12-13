@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copiloto Dengue</title>
+<style>
+  :root {
+    --tinta: #1d2430; --tinta-2: #5b6474; --linea: #e3e6eb; --fondo: #f6f7f9; --panel: #ffffff;
+    --acento: #1f6fd1; --barra: #8fb3e3; --pron: #1f6fd1;
+    --alto: #b42318; --alto-f: #fde8e7; --medio: #b54708; --medio-f: #fef0dc; --bajo: #1e7a46; --bajo-f: #e3f4ea;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--tinta); background: var(--fondo); line-height: 1.45; }
+  header { background: var(--panel); border-bottom: 1px solid var(--linea); }
+  .envoltura { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  header .envoltura { padding-top: 18px; padding-bottom: 16px; display: flex; gap: 16px; align-items: baseline;
+                      justify-content: space-between; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+  h1 span { color: var(--acento); }
+  .sub { color: var(--tinta-2); font-size: 14px; }
+  main { padding: 20px 0 40px; }
+  .rejilla { display: grid; grid-template-columns: 330px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 860px) { .rejilla { grid-template-columns: 1fr; } }
+  .tarjeta { background: var(--panel); border: 1px solid var(--linea); border-radius: 12px; padding: 18px; }
+  .tarjeta + .tarjeta { margin-top: 16px; }
+  h2 { font-size: 15px; margin: 0 0 12px; }
+  label { font-size: 13px; color: var(--tinta-2); display: block; margin-bottom: 6px; }
+  input[type=search] { width: 100%; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 8px;
+                       font-size: 15px; }
+  input[type=search]:focus { outline: 2px solid var(--acento); outline-offset: 1px; }
+  .perfil { display: flex; border: 1px solid var(--linea); border-radius: 8px; overflow: hidden; margin-top: 12px; }
+  .perfil button { flex: 1; border: 0; background: var(--panel); padding: 9px; font-size: 14px; cursor: pointer;
+                   color: var(--tinta-2); }
+  .perfil button[aria-pressed=true] { background: var(--acento); color: #fff; }
+  .conteos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .conteo { border-radius: 8px; padding: 10px; text-align: center; }
+  .conteo b { display: block; font-size: 22px; }
+  .conteo span { font-size: 12px; }
+  .c-alto { background: var(--alto-f); color: var(--alto); }
+  .c-medio { background: var(--medio-f); color: var(--medio); }
+  .c-bajo { background: var(--bajo-f); color: var(--bajo); }
+  .lista { list-style: none; margin: 0; padding: 0; max-height: 420px; overflow: auto; }
+  .lista li button { width: 100%; text-align: left; border: 0; background: none; padding: 8px 6px;
+                     border-bottom: 1px solid var(--linea); cursor: pointer; display: flex; gap: 8px;
+                     align-items: center; font-size: 14px; color: var(--tinta); }
+  .lista li button:hover { background: var(--fondo); }
+  .lista small { color: var(--tinta-2); display: block; font-size: 12px; }
+  .lista .num { margin-left: auto; color: var(--tinta-2); font-variant-numeric: tabular-nums; font-size: 13px; }
+  .insignia { display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; padding: 2px 9px;
+              font-size: 12px; font-weight: 600; white-space: nowrap; }
+  .insignia svg { width: 12px; height: 12px; }
+  .n-alto { background: var(--alto-f); color: var(--alto); }
+  .n-medio { background: var(--medio-f); color: var(--medio); }
+  .n-bajo { background: var(--bajo-f); color: var(--bajo); }
+  .vacio { color: var(--tinta-2); text-align: center; padding: 60px 20px; }
+  .titulo-mun { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 4px; }
+  .titulo-mun h2 { font-size: 22px; margin: 0; }
+  .cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0; }
+  @media (max-width: 600px) { .cifras { grid-template-columns: repeat(2, 1fr); } }
+  .cifra { border: 1px solid var(--linea); border-radius: 8px; padding: 10px 12px; }
+  .cifra span { font-size: 12px; color: var(--tinta-2); display: block; }
+  .cifra b { font-size: 22px; font-variant-numeric: tabular-nums; display: block; }
+  .cifra small { font-size: 12px; color: var(--tinta-2); }
+  .grafica { position: relative; }
+  .grafica svg { width: 100%; height: auto; display: block; }
+  .tooltip { position: absolute; pointer-events: none; background: var(--tinta); color: #fff; font-size: 12px;
+             padding: 5px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -110%);
+             display: none; }
+  .leyenda { display: flex; gap: 16px; font-size: 12px; color: var(--tinta-2); margin-top: 6px; flex-wrap: wrap; }
+  .leyenda i { display: inline-block; width: 12px; height: 10px; border-radius: 2px; margin-right: 5px;
+               vertical-align: -1px; }
+  .recomendacion { font-size: 15px; }
+  .recomendacion p { margin: 6px 0; }
+  .recomendacion ul { margin: 4px 0 10px; padding-left: 20px; }
+  .cargando { color: var(--tinta-2); font-size: 14px; }
+  .nota { font-size: 12px; color: var(--tinta-2); margin-top: 12px; }
+  footer { font-size: 12px; color: var(--tinta-2); padding: 0 0 30px; }
+  .clima { font-size: 13px; color: var(--tinta-2); margin-top: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="envoltura">
+    <div>
+      <h1>Copiloto <span>Dengue</span></h1>
+      <div class="sub">Pronóstico de casos por municipio para las próximas 4 semanas, con recomendaciones claras</div>
+    </div>
+    <div class="sub" id="periodo">Cargando pronóstico…</div>
+  </div>
+</header>
+
+<main class="envoltura">
+  <div class="rejilla">
+    <aside>
+      <div class="tarjeta">
+        <label for="buscar">Busca tu municipio</label>
+        <input type="search" id="buscar" list="opciones" placeholder="Ej. Palenque, Chiapas" autocomplete="off">
+        <datalist id="opciones"></datalist>
+        <div class="perfil" role="group" aria-label="Para quién es la recomendación">
+          <button type="button" data-perfil="poblacion" aria-pressed="true">Población</button>
+          <button type="button" data-perfil="salud" aria-pressed="false">Personal de salud</button>
+        </div>
+      </div>
+      <div class="tarjeta">
+        <h2>Municipios por nivel de alerta</h2>
+        <div class="conteos" id="conteos"></div>
+      </div>
+      <div class="tarjeta">
+        <h2>Municipios en alerta</h2>
+        <ul class="lista" id="lista"></ul>
+      </div>
+    </aside>
+
+    <section>
+      <div class="tarjeta" id="detalle">
+        <div class="vacio">Elige un municipio para ver su pronóstico y la recomendación.</div>
+      </div>
+      <div class="tarjeta" id="tarjeta-rec" hidden>
+        <h2>Recomendación del copiloto</h2>
+        <div class="recomendacion" id="recomendacion"></div>
+        <div class="nota" id="nota-rec"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="envoltura">
+  Pronóstico: modelo XGBoost entrenado en Amazon SageMaker con datos abiertos de dengue de la Dirección General de
+  Epidemiología (2020-2026). Recomendación: Amazon Bedrock. Es una estimación; no sustituye la valoración médica
+  ni las indicaciones de las autoridades de salud.
+</footer>
+
+<script>
+const API = "https://0nfj1idhqc.execute-api.us-east-2.amazonaws.com";
+const NIVELES = {
+  alto: { texto: "Alerta alta", icono: '<svg viewBox="0 0 12 12"><path d="M6 1 11 10H1z" fill="currentColor"/></svg>' },
+  medio: { texto: "Alerta media", icono: '<svg viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="currentColor"/></svg>' },
+  bajo: { texto: "Alerta baja", icono: '<svg viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="2" fill="currentColor"/></svg>' },
+};
+let perfil = "poblacion";
+let municipios = [];
+let actual = null;
+let peticion = 0;
+
+const $ = (id) => document.getElementById(id);
+const fmt = (n, d = 0) => n == null ? "—" : Number(n).toLocaleString("es-MX", { maximumFractionDigits: d });
+const titulo = (s) => s.toLowerCase().replace(/(^|\s|\.)\p{L}/gu, (c) => c.toUpperCase());
+const fecha = (s) => new Date(s + "T12:00:00").toLocaleDateString("es-MX", { day: "numeric", month: "short" });
+const escapar = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const insignia = (nivel) => `<span class="insignia n-${nivel}">${NIVELES[nivel].icono}${NIVELES[nivel].texto}</span>`;
+
+function markdown(texto) {
+  const lineas = escapar(texto).split("\n");
+  let html = "", enLista = false;
+  for (let l of lineas) {
+    l = l.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/^#+\s*/, "");
+    const item = l.match(/^\s*(?:[-*•]|\d+\.)\s+(.*)/);
+    if (item && !/^\s*\d+\.\s+<strong>/.test(l)) {
+      if (!enLista) { html += "<ul>"; enLista = true; }
+      html += `<li>${item[1]}</li>`;
+    } else {
+      if (enLista) { html += "</ul>"; enLista = false; }
+      const t = l.replace(/^\s*\d+\.\s+/, "").trim();
+      if (t) html += `<p>${t}</p>`;
+    }
+  }
+  return html + (enLista ? "</ul>" : "");
+}
+
+async function obtener(ruta) {
+  const r = await fetch(API + ruta);
+  if (!r.ok) throw new Error((await r.json()).error || r.statusText);
+  return r.json();
+}
+
+async function iniciar() {
+  try {
+    const d = await obtener("/municipios");
+    municipios = d.municipios;
+    $("periodo").textContent = `Pronóstico del ${fecha(d.periodo_pronosticado[0])} al ${fecha(d.periodo_pronosticado[1])} · datos al ${fecha(d.corte_datos)}`;
+    $("conteos").innerHTML = ["alto", "medio", "bajo"].map((n) =>
+      `<div class="conteo c-${n}"><b>${fmt(d.municipios_por_nivel[n] || 0)}</b><span>${NIVELES[n].texto}</span></div>`).join("");
+    $("opciones").innerHTML = municipios.map((m) =>
+      `<option value="${escapar(titulo(m.municipio))}, ${escapar(titulo(m.estado))}"></option>`).join("");
+    const alerta = municipios.filter((m) => m.nivel !== "bajo");
+    $("lista").innerHTML = alerta.map((m) => `<li><button type="button" data-mun="${m.MUN}">
+        ${insignia(m.nivel)}<span>${escapar(titulo(m.municipio))}<small>${escapar(titulo(m.estado))}</small></span>
+        <span class="num">${fmt(m.casos_esperados)} casos</span></button></li>`).join("");
+  } catch (e) {
+    $("periodo").textContent = "No se pudo cargar el pronóstico.";
+  }
+}
+
+function grafica(m, periodo) {
+  const hist = m.historial;
+  const semanal = m.casos_esperados / 4;
+  const n = hist.length + 4;
+  const max = Math.max(...hist.map((h) => h.casos), semanal, 1);
+  const W = 720, H = 240, iz = 44, de = 10, ar = 12, ab = 28;
+  const ancho = (W - iz - de) / n;
+  const y = (v) => ar + (H - ar - ab) * (1 - v / max);
+  const paso = Math.pow(10, Math.floor(Math.log10(max)));
+  const marca = max / paso > 5 ? paso * 2 : max / paso > 2 ? paso : paso / 2;
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Casos por semana y pronóstico">`;
+  for (let v = 0; v <= max; v += marca) {
+    svg += `<line x1="${iz}" x2="${W - de}" y1="${y(v)}" y2="${y(v)}" stroke="#eef0f3"/>
+            <text x="${iz - 6}" y="${y(v) + 4}" font-size="11" text-anchor="end" fill="#5b6474">${fmt(v)}</text>`;
+  }
+  hist.forEach((h, i) => {
+    const x = iz + i * ancho;
+    svg += `<rect x="${x + 1}" y="${y(h.casos)}" width="${Math.max(ancho - 2, 1)}" height="${H - ab - y(h.casos)}"
+             rx="2" fill="var(--barra)" data-t="Semana del ${fecha(h.semana)}: ${fmt(h.casos)} casos"/>`;
+  });
+  const x0 = iz + hist.length * ancho;
+  svg += `<rect x="${x0}" y="${ar}" width="${4 * ancho}" height="${H - ar - ab}" fill="#eef4fc"/>
+          <line x1="${x0}" x2="${x0 + 4 * ancho}" y1="${y(semanal)}" y2="${y(semanal)}" stroke="var(--pron)"
+                stroke-width="2.5" stroke-dasharray="6 4"/>
+          <rect x="${x0}" y="${ar}" width="${4 * ancho}" height="${H - ar - ab}" fill="transparent"
+                data-t="Pronóstico ${fecha(periodo[0])} a ${fecha(periodo[1])}: ${fmt(m.casos_esperados)} casos (≈${fmt(semanal)} por semana)"/>
+          <text x="${x0 + 2 * ancho}" y="${ar + 14}" font-size="11" text-anchor="middle" fill="#1f6fd1">Pronóstico</text>`;
+  [0, Math.floor(hist.length / 2), hist.length - 1].forEach((i) => {
+    svg += `<text x="${iz + i * ancho + ancho / 2}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#5b6474">${fecha(hist[i].semana)}</text>`;
+  });
+  return svg + "</svg>";
+}
+
+async function mostrar(mun) {
+  const id = ++peticion;
+  $("detalle").innerHTML = '<div class="cargando">Cargando pronóstico…</div>';
+  $("tarjeta-rec").hidden = true;
+  if (window.innerWidth < 860) $("detalle").scrollIntoView({ behavior: "smooth" });
+  try {
+    const d = await obtener(`/pronostico?mun=${mun}`);
+    if (id !== peticion) return;
+    actual = d;
+    const m = d.municipio;
+    const cambio = m.crec_4sem_pct == null ? "—" : `${m.crec_4sem_pct > 0 ? "+" : ""}${fmt(m.crec_4sem_pct)} %`;
+    const lluvia = m.lluvia_4sem_mm == null ? "" :
+      `Lluvia de las últimas 4 semanas: ${fmt(m.lluvia_4sem_mm)} mm (normal ${fmt(m.lluvia_4sem_normal_mm)} mm) · Temperatura media: ${fmt(m.temp_media_4sem, 1)} °C · Humedad: ${fmt(m.humedad_4sem)} %`;
+    $("detalle").innerHTML = `
+      <div class="titulo-mun"><h2>${escapar(titulo(m.municipio))}</h2>${insignia(m.nivel)}</div>
+      <div class="sub">${escapar(titulo(m.estado))} · del ${fecha(d.periodo_pronosticado[0])} al ${fecha(d.periodo_pronosticado[1])}</div>
+      <div class="cifras">
+        <div class="cifra"><span>Casos esperados</span><b>${fmt(m.casos_esperados)}</b><small>en 4 semanas</small></div>
+        <div class="cifra"><span>Lo normal</span><b>${fmt(m.normal)}</b><small>mismas semanas, años previos</small></div>
+        <div class="cifra"><span>Últimas 4 semanas</span><b>${fmt(m.casos_4sem)}</b><small>casos registrados</small></div>
+        <div class="cifra"><span>Tendencia</span><b>${cambio}</b><small>contra las 4 anteriores</small></div>
+      </div>
+      <div class="grafica" id="grafica">${grafica(m, d.periodo_pronosticado)}<div class="tooltip" id="tooltip"></div></div>
+      <div class="leyenda"><span><i style="background:var(--barra)"></i>Casos registrados por semana</span>
+        <span><i style="background:var(--pron);height:3px"></i>Pronóstico (promedio semanal)</span></div>
+      <div class="clima">${lluvia}</div>`;
+    activarTooltip();
+    recomendar();
+  } catch (e) {
+    $("detalle").innerHTML = `<div class="vacio">No se pudo cargar el municipio: ${escapar(e.message)}</div>`;
+  }
+}
+
+async function recomendar() {
+  if (!actual) return;
+  const id = ++peticion;
+  $("tarjeta-rec").hidden = false;
+  $("recomendacion").innerHTML = '<div class="cargando">El copiloto está escribiendo la recomendación…</div>';
+  $("nota-rec").textContent = "";
+  try {
+    const d = await obtener(`/recomendacion?mun=${actual.municipio.MUN}&perfil=${perfil}`);
+    if (id !== peticion) return;
+    $("recomendacion").innerHTML = markdown(d.recomendacion);
+    $("nota-rec").textContent = `Generada con Amazon Bedrock (${d.modelo_bedrock}) a partir del pronóstico. Revisa siempre las indicaciones de tu centro de salud.`;
+  } catch (e) {
+    $("recomendacion").innerHTML = `<div class="cargando">No se pudo generar la recomendación. Intenta de nuevo.</div>`;
+  }
+}
+
+function activarTooltip() {
+  const caja = $("grafica"), tip = $("tooltip");
+  caja.addEventListener("mousemove", (e) => {
+    const t = e.target.getAttribute && e.target.getAttribute("data-t");
+    if (!t) { tip.style.display = "none"; return; }
+    const r = caja.getBoundingClientRect();
+    tip.textContent = t;
+    tip.style.left = `${e.clientX - r.left}px`;
+    tip.style.top = `${e.clientY - r.top}px`;
+    tip.style.display = "block";
+  });
+  caja.addEventListener("mouseleave", () => { tip.style.display = "none"; });
+}
+
+$("buscar").addEventListener("change", (e) => {
+  const valor = e.target.value.toLowerCase();
+  const m = municipios.find((x) => `${titulo(x.municipio)}, ${titulo(x.estado)}`.toLowerCase() === valor);
+  if (m) mostrar(m.MUN);
+});
+$("lista").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-mun]");
+  if (b) mostrar(b.dataset.mun);
+});
+document.querySelectorAll(".perfil button").forEach((b) => b.addEventListener("click", () => {
+  perfil = b.dataset.perfil;
+  document.querySelectorAll(".perfil button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+  recomendar();
+}));
+iniciar();
+</script>
+</body>
+</html>
