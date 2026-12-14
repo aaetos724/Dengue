@@ -21,22 +21,7 @@ El dengue en México crece cada año en temporada de lluvias, y en 2024 tuvo el 
 
 ## Arquitectura
 
-```mermaid
-flowchart LR
-    DGE[Datos abiertos DGE<br/>dengue 2020-2026] --> PREP[Preparación<br/>casos por semana]
-    NASA[NASA POWER<br/>clima diario] --> PREP
-    PREP --> S3[(Amazon S3)]
-    S3 --> TRAIN[SageMaker<br/>Training Job<br/>XGBoost]
-    TRAIN --> MODELO[(Modelo en S3)]
-    MODELO --> PROC[SageMaker<br/>Processing Job<br/>pronóstico actual]
-    S3 --> PROC
-    PROC --> PRON[(Pronóstico por<br/>municipio en S3)]
-    WEB[Página web<br/>AWS Amplify] --> API[Amazon API Gateway]
-    API --> LAMBDA[AWS Lambda<br/>copiloto]
-    PRON --> LAMBDA
-    LAMBDA --> BEDROCK[Amazon Bedrock<br/>recomendación]
-    BEDROCK --> LAMBDA
-```
+![Arquitectura del Copiloto Dengue en AWS](docs/arquitectura.png)
 
 | Servicio | Para qué se usa |
 |---|---|
@@ -47,7 +32,10 @@ flowchart LR
 | **Amazon API Gateway** | API HTTP pública con límite de peticiones |
 | **Amazon S3** | Datos, modelo entrenado y pronósticos (privado y cifrado) |
 | **AWS Amplify Hosting** | Página web de la demo |
-| **AWS CDK** | Toda la infraestructura como código (`infra/app.py`) |
+| **AWS CDK + AWS CloudFormation** | Toda la infraestructura como código (`infra/app.py`) |
+| **AWS IAM** | Roles con permisos mínimos para SageMaker y Lambda |
+| **Amazon CloudWatch** | Logs y métricas del entrenamiento, el pronóstico y la Lambda |
+| **AWS Budgets** | Alerta de gasto mensual |
 
 El pronóstico se calcula para todos los municipios de una sola vez y se guarda; la página solo lo consulta. Así no hace falta un endpoint de SageMaker encendido todo el tiempo y el costo es mínimo. Por ahora el cálculo se lanza con un script (`sagemaker/lanzar_pronostico.py`); automatizarlo cada semana con Amazon EventBridge es el siguiente paso.
 
@@ -124,6 +112,7 @@ La persistencia es la línea base: pronosticar que las próximas 4 semanas tendr
 | `pyproject.toml`, `uv.lock` | Dependencias del análisis con uv |
 | `requirements.txt` | Dependencias completas, incluidas las de AWS |
 | `explicacion_copiloto_dengue.pdf` | Resumen visual del proyecto |
+| `docs/` | Diagrama de arquitectura (PNG y su fuente HTML) |
 
 ## Cómo reproducirlo
 

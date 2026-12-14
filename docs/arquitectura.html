@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#fff}
+svg{display:block;font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+.t{font-size:19px;font-weight:700;fill:#16191f}
+.d{font-size:14.5px;fill:#545b64}
+.s{font-size:13px;fill:#545b64}
+.sec{font-size:20px;font-weight:700;fill:#16191f}
+.lab{font-size:14px;fill:#545b64}
+</style></head><body>
+<svg width="1600" height="1040" viewBox="0 0 1600 1040" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#16191f"/></marker>
+  <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 10 5 0 10z" fill="#3f6fb5"/></marker>
+  <linearGradient id="gRed" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#BD0816"/><stop offset="1" stop-color="#FF5252"/></linearGradient>
+  <linearGradient id="gPink" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B0084D"/><stop offset="1" stop-color="#FF4F8B"/></linearGradient>
+  <linearGradient id="gOrange" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C8511B"/><stop offset="1" stop-color="#FF9900"/></linearGradient>
+  <linearGradient id="gTeal" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#055F4E"/><stop offset="1" stop-color="#56C0A7"/></linearGradient>
+  <linearGradient id="gPurple" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#4D27A8"/><stop offset="1" stop-color="#A166FF"/></linearGradient>
+  <linearGradient id="gGreen" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1B660F"/><stop offset="1" stop-color="#6CAE3E"/></linearGradient>
+
+  <!-- iconos 64x64 -->
+  <g id="iUser"><circle cx="32" cy="22" r="11" fill="none" stroke="#545b64" stroke-width="3.5"/><path d="M12 54c2-12 10-18 20-18s18 6 20 18" fill="none" stroke="#545b64" stroke-width="3.5" stroke-linecap="round"/></g>
+  <g id="iDB"><ellipse cx="32" cy="15" rx="18" ry="6" fill="none" stroke="#545b64" stroke-width="3.5"/><path d="M14 15v34c0 3.3 8 6 18 6s18-2.7 18-6V15M14 32c0 3.3 8 6 18 6s18-2.7 18-6" fill="none" stroke="#545b64" stroke-width="3.5"/></g>
+  <g id="iAmplify"><rect width="64" height="64" rx="8" fill="url(#gRed)"/><path d="M14 48 32 15 50 48ZM24 48 32 33 40 48" fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"/></g>
+  <g id="iApi"><rect width="64" height="64" rx="8" fill="url(#gPink)"/><path d="M15 14v36M49 14v36" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="5 4"/><path d="M27 24l-7 8 7 8M37 24l7 8-7 8" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <g id="iLambda"><rect width="64" height="64" rx="8" fill="url(#gOrange)"/><path d="M17 50h9l9-19 8 19h6M20 14h9l14 36" fill="none" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></g>
+  <g id="iSM"><rect width="64" height="64" rx="8" fill="url(#gTeal)"/><g fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"><path d="M32 13v38M32 20c-6-6-16-3-16 5-5 2-6 9-2 12-3 5 1 11 7 11 2 4 8 5 11 0M32 20c6-6 16-3 16 5 5 2 6 9 2 12 3 5-1 11-7 11-2 4-8 5-11 0M22 30h6M36 30h6M24 40h5M35 40h5"/></g></g>
+  <g id="iBedrock"><rect width="64" height="64" rx="8" fill="url(#gPurple)"/><g fill="none" stroke="#fff" stroke-width="2.8"><circle cx="32" cy="32" r="6"/><circle cx="16" cy="18" r="4"/><circle cx="48" cy="18" r="4"/><circle cx="16" cy="46" r="4"/><circle cx="48" cy="46" r="4"/><path d="M19 21l8 7M45 21l-8 7M19 43l8-7M45 43l-8-7"/></g></g>
+  <g id="iS3"><rect width="64" height="64" rx="8" fill="url(#gGreen)"/><g fill="none" stroke="#fff" stroke-width="3"><ellipse cx="32" cy="18" rx="17" ry="5.5"/><path d="M15 18l5 29c1 3 6 5 12 5s11-2 12-5l5-29"/></g></g>
+  <g id="iIAM"><rect width="64" height="64" rx="8" fill="url(#gRed)"/><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linejoin="round"><rect x="18" y="29" width="28" height="22" rx="3"/><path d="M24 29v-6a8 8 0 0 1 16 0v6"/><path d="M32 37v6" stroke-linecap="round"/></g></g>
+  <g id="iCFN"><rect width="64" height="64" rx="8" fill="url(#gPink)"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M32 14 50 23 32 32 14 23Z"/><path d="M14 32l18 9 18-9M14 41l18 9 18-9"/></g></g>
+  <g id="iCW"><rect width="64" height="64" rx="8" fill="url(#gPink)"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><circle cx="29" cy="29" r="13"/><path d="M39 39l11 11M22 32l4-5 4 4 5-7"/></g></g>
+  <g id="iBud"><rect width="64" height="64" rx="8" fill="url(#gGreen)"/><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><circle cx="32" cy="32" r="18"/><path d="M38 24c-2-2-4-3-6-3-4 0-7 2-7 5 0 7 14 4 14 11 0 3-3 5-7 5-3 0-5-1-7-3M32 17v4M32 43v4"/></g></g>
+</defs>
+
+<!-- encabezado -->
+<rect width="1600" height="96" fill="#232F3E"/>
+<text x="800" y="44" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">COPILOTO DENGUE · ARQUITECTURA EN AWS</text>
+<text x="800" y="75" text-anchor="middle" font-size="18" fill="#c9d1db">Pronóstico con Amazon SageMaker + recomendación con Amazon Bedrock · región us-east-2</text>
+
+<!-- ===== Consulta en tiempo real ===== -->
+<rect x="30" y="118" width="1540" height="372" rx="14" fill="#fbfbfc" stroke="#d5dbdb" stroke-width="1.5"/>
+<text x="56" y="154" class="sec">Consulta en tiempo real: un municipio, su pronóstico y una recomendación</text>
+
+<!-- nodos fila A: x 60, 365, 670, 975, 1280; ancho 260 -->
+<g transform="translate(60,176)">
+  <rect width="260" height="216" rx="12" fill="#fff" stroke="#aab7b8" stroke-width="1.5"/>
+  <circle cx="24" cy="24" r="14" fill="#545b64"/><text x="24" y="29.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">1</text>
+  <use href="#iUser" x="98" y="26"/>
+  <text x="130" y="128" text-anchor="middle" class="t">Usuario</text>
+  <text x="130" y="152" text-anchor="middle" class="d">Población o personal</text>
+  <text x="130" y="172" text-anchor="middle" class="d">de salud, en web o celular</text>
+</g>
+<g transform="translate(365,176)">
+  <rect width="260" height="216" rx="12" fill="#fff" stroke="#DD344C" stroke-width="2"/>
+  <circle cx="24" cy="24" r="14" fill="#DD344C"/><text x="24" y="29.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">2</text>
+  <use href="#iAmplify" x="98" y="26"/>
+  <text x="130" y="128" text-anchor="middle" class="t">AWS Amplify</text>
+  <text x="130" y="152" text-anchor="middle" class="d">Hosting de la página</text>
+  <text x="130" y="172" text-anchor="middle" class="d">HTML + JavaScript</text>
+</g>
+<g transform="translate(670,176)">
+  <rect width="260" height="216" rx="12" fill="#fff" stroke="#E7157B" stroke-width="2"/>
+  <circle cx="24" cy="24" r="14" fill="#E7157B"/><text x="24" y="29.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">3</text>
+  <use href="#iApi" x="98" y="26"/>
+  <text x="130" y="128" text-anchor="middle" class="t">Amazon API Gateway</text>
+  <text x="130" y="152" text-anchor="middle" class="d">API HTTP · 3 rutas GET</text>
+  <text x="130" y="172" text-anchor="middle" class="d">Límite 5 peticiones/s</text>
+</g>
+<g transform="translate(975,176)">
+  <rect width="260" height="216" rx="12" fill="#fff7ee" stroke="#ED7100" stroke-width="2.5"/>
+  <circle cx="24" cy="24" r="14" fill="#ED7100"/><text x="24" y="29.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">4</text>
+  <use href="#iLambda" x="98" y="26"/>
+  <text x="130" y="128" text-anchor="middle" class="t">AWS Lambda</text>
+  <text x="130" y="152" text-anchor="middle" class="d">Orquestador: lee el pronóstico</text>
+  <text x="130" y="172" text-anchor="middle" class="d">y arma el contexto con cifras</text>
+</g>
+<g transform="translate(1280,176)">
+  <rect width="260" height="216" rx="12" fill="#f6f1ff" stroke="#8C4FFF" stroke-width="2.5"/>
+  <circle cx="24" cy="24" r="14" fill="#8C4FFF"/><text x="24" y="29.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">5</text>
+  <use href="#iBedrock" x="98" y="26"/>
+  <text x="130" y="128" text-anchor="middle" class="t">Amazon Bedrock</text>
+  <text x="130" y="152" text-anchor="middle" class="d">Amazon Nova 2 Lite</text>
+  <text x="130" y="172" text-anchor="middle" class="d">Escribe la recomendación</text>
+</g>
+<!-- flechas ida -->
+<g stroke="#16191f" stroke-width="2.4" marker-end="url(#a)">
+  <line x1="322" y1="262" x2="362" y2="262"/><line x1="627" y1="262" x2="667" y2="262"/>
+  <line x1="932" y1="262" x2="972" y2="262"/><line x1="1237" y1="262" x2="1277" y2="262"/>
+</g>
+<!-- regreso -->
+<path d="M1410 394 V440 H190 V397" fill="none" stroke="#16191f" stroke-width="2.4" marker-end="url(#a)"/>
+<rect x="560" y="426" width="480" height="28" rx="14" fill="#fbfbfc"/>
+<text x="800" y="446" text-anchor="middle" class="lab" font-weight="600" fill="#16191f">Respuesta: nivel de alerta, cifras, gráfica y recomendación (JSON)</text>
+
+<!-- ===== Pipeline del pronóstico ===== -->
+<rect x="30" y="520" width="1540" height="300" rx="14" fill="#fbfbfc" stroke="#d5dbdb" stroke-width="1.5"/>
+<text x="56" y="556" class="sec">Cálculo del pronóstico bajo demanda: se calcula una vez para los 2,074 municipios y se guarda</text>
+
+<!-- nodos fila B: ancho 215, x 55,305,555,805,1055,1305 -->
+<g transform="translate(55,580)">
+  <rect width="215" height="200" rx="12" fill="#fff" stroke="#aab7b8" stroke-width="1.5"/>
+  <use href="#iDB" x="75" y="18"/>
+  <text x="107" y="112" text-anchor="middle" class="t">Datos abiertos</text>
+  <text x="107" y="136" text-anchor="middle" class="d">Casos de dengue DGE</text>
+  <text x="107" y="156" text-anchor="middle" class="d">2020-2026 + clima</text>
+  <text x="107" y="176" text-anchor="middle" class="d">NASA POWER</text>
+</g>
+<g transform="translate(305,580)">
+  <rect width="215" height="200" rx="12" fill="#fff" stroke="#7AA116" stroke-width="2"/>
+  <use href="#iS3" x="75" y="18"/>
+  <text x="107" y="112" text-anchor="middle" class="t">Amazon S3</text>
+  <text x="107" y="136" text-anchor="middle" class="d">Tabla del modelo</text>
+  <text x="107" y="156" text-anchor="middle" class="d">y código de entrenamiento</text>
+</g>
+<g transform="translate(555,580)">
+  <rect width="215" height="200" rx="12" fill="#effaf7" stroke="#01A88D" stroke-width="2.5"/>
+  <use href="#iSM" x="75" y="18"/>
+  <text x="107" y="112" text-anchor="middle" class="t">SageMaker</text>
+  <text x="107" y="134" text-anchor="middle" class="t" font-size="16">Training Job</text>
+  <text x="107" y="158" text-anchor="middle" class="d">XGBoost Poisson</text>
+  <text x="107" y="178" text-anchor="middle" class="d">valida 2024 y entrena</text>
+</g>
+<g transform="translate(805,580)">
+  <rect width="215" height="200" rx="12" fill="#fff" stroke="#7AA116" stroke-width="2"/>
+  <use href="#iS3" x="75" y="18"/>
+  <text x="107" y="112" text-anchor="middle" class="t">Amazon S3</text>
+  <text x="107" y="136" text-anchor="middle" class="d">Modelo entrenado</text>
+  <text x="107" y="156" text-anchor="middle" class="d">(model.tar.gz)</text>
+</g>
+<g transform="translate(1055,580)">
+  <rect width="215" height="200" rx="12" fill="#effaf7" stroke="#01A88D" stroke-width="2.5"/>
+  <use href="#iSM" x="75" y="18"/>
+  <text x="107" y="112" text-anchor="middle" class="t">SageMaker</text>
+  <text x="107" y="134" text-anchor="middle" class="t" font-size="16">Processing Job</text>
+  <text x="107" y="158" text-anchor="middle" class="d">Pronóstico 4 semanas</text>
+  <text x="107" y="178" text-anchor="middle" class="d">y nivel de alerta</text>
+</g>
+<g transform="translate(1305,580)">
+  <rect width="235" height="200" rx="12" fill="#fff" stroke="#7AA116" stroke-width="2"/>
+  <use href="#iS3" x="85" y="18"/>
+  <text x="117" y="112" text-anchor="middle" class="t">Amazon S3</text>
+  <text x="117" y="136" text-anchor="middle" class="d">pronostico/actual</text>
+  <text x="117" y="156" text-anchor="middle" class="d">2,074 municipios</text>
+  <text x="117" y="176" text-anchor="middle" class="d">+ clima + historial</text>
+</g>
+<g stroke="#16191f" stroke-width="2.4" marker-end="url(#a)">
+  <line x1="272" y1="680" x2="302" y2="680"/><line x1="522" y1="680" x2="552" y2="680"/>
+  <line x1="772" y1="680" x2="802" y2="680"/><line x1="1022" y1="680" x2="1052" y2="680"/>
+  <line x1="1272" y1="680" x2="1302" y2="680"/>
+</g>
+<!-- la Lambda lee el pronóstico -->
+<path d="M1422 578 V500 H1160 V397" fill="none" stroke="#3f6fb5" stroke-width="2.6" stroke-dasharray="3 6" stroke-linecap="round" marker-end="url(#ag)"/>
+<rect x="1176" y="486" width="230" height="28" rx="14" fill="#fff" stroke="#3f6fb5" stroke-width="1.2"/>
+<text x="1291" y="505" text-anchor="middle" font-size="14" font-weight="600" fill="#3f6fb5">La Lambda lee el pronóstico</text>
+
+<!-- ===== Seguridad y operación ===== -->
+<rect x="30" y="846" width="1540" height="132" rx="14" fill="#fbfbfc" stroke="#d5dbdb" stroke-width="1.5"/>
+<text x="56" y="880" class="sec">Seguridad y operación</text>
+<g transform="translate(56,896)">
+  <use href="#iIAM" transform="scale(0.8)"/>
+  <text x="66" y="22" class="t" font-size="17">AWS IAM</text>
+  <text x="66" y="44" class="s">Rol de SageMaker: S3, logs, ECR</text>
+  <text x="66" y="62" class="s">Rol de Lambda: leer S3 + invocar Bedrock</text>
+</g>
+<g transform="translate(436,896)">
+  <use href="#iCFN" transform="scale(0.8)"/>
+  <text x="66" y="22" class="t" font-size="17">AWS CDK + CloudFormation</text>
+  <text x="66" y="44" class="s">Infraestructura como código:</text>
+  <text x="66" y="62" class="s">bucket, roles, Lambda y API</text>
+</g>
+<g transform="translate(836,896)">
+  <use href="#iCW" transform="scale(0.8)"/>
+  <text x="66" y="22" class="t" font-size="17">Amazon CloudWatch</text>
+  <text x="66" y="44" class="s">Logs y métricas del entrenamiento,</text>
+  <text x="66" y="62" class="s">el pronóstico y la Lambda</text>
+</g>
+<g transform="translate(1206,896)">
+  <use href="#iBud" transform="scale(0.8)"/>
+  <text x="66" y="22" class="t" font-size="17">AWS Budgets</text>
+  <text x="66" y="44" class="s">Alerta por correo si el gasto</text>
+  <text x="66" y="62" class="s">pasa de 12.50 USD al mes</text>
+</g>
+
+<!-- leyenda -->
+<g transform="translate(330,1000)" font-size="14.5" fill="#16191f">
+  <line x1="0" y1="10" x2="44" y2="10" stroke="#16191f" stroke-width="2.4" marker-end="url(#a)"/><text x="54" y="15">Flujo de datos e invocación</text>
+  <line x1="280" y1="10" x2="324" y2="10" stroke="#3f6fb5" stroke-width="2.6" stroke-dasharray="3 6" stroke-linecap="round" marker-end="url(#ag)"/><text x="334" y="15">Lectura del pronóstico guardado</text>
+  <rect x="590" y="2" width="16" height="16" rx="4" fill="#01A88D"/><text x="614" y="15">Predicción (SageMaker)</text>
+  <rect x="800" y="2" width="16" height="16" rx="4" fill="#8C4FFF"/><text x="824" y="15">Generativo (Bedrock)</text>
+</g>
+</svg>
+</body></html>
